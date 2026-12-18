@@ -1,0 +1,22 @@
+# tripwire custom rules — overrides the built-in defaults when this file exists.
+# Format (TAB-separated):  SEVERITY<TAB>EXTENDED_REGEX<TAB>WHY
+# SEVERITY is any label you like (CRITICAL / HIGH / MED). Regex is grep -E, case-insensitive.
+# Lines starting with # and blank lines are ignored.
+# Copy the defaults below and edit to taste. Delete this file to use built-ins only.
+
+CRITICAL	rm[[:space:]]+(-[a-zA-Z]*[rf][a-zA-Z]*[[:space:]]+)+(/|~|\$HOME|\*|\.)	recursive delete of a broad path
+CRITICAL	git[[:space:]]+push([[:space:]].*)?[[:space:]]--force([[:space:]]|$)	force push overwrites remote history
+CRITICAL	git[[:space:]]+push([[:space:]].*)?[[:space:]]-f([[:space:]]|$)	force push overwrites remote history
+CRITICAL	git[[:space:]]+reset[[:space:]]+--hard	discards all uncommitted work
+CRITICAL	DROP[[:space:]]+(TABLE|DATABASE|SCHEMA)	drops a database object
+CRITICAL	TRUNCATE[[:space:]]+TABLE	wipes every row in a table
+CRITICAL	DELETE[[:space:]]+FROM[[:space:]]+[a-zA-Z0-9_."`]+[[:space:]]*("|;|\\|$)	DELETE with no WHERE clause
+HIGH	git[[:space:]]+clean[[:space:]]+-[a-z]*f	deletes untracked files for good
+HIGH	chmod[[:space:]]+-R[[:space:]]+777	world-writable, recursive
+HIGH	mkfs\.	formats a filesystem
+HIGH	dd[[:space:]]+if=.*of=/dev/	raw write to a device
+HIGH	>[[:space:]]*/dev/sd	raw write to a disk
+HIGH	curl[[:space:]].*\|[[:space:]]*(sudo[[:space:]]+)?(bash|sh)	pipes remote script straight into a shell
+HIGH	wget[[:space:]].*\|[[:space:]]*(sudo[[:space:]]+)?(bash|sh)	pipes remote script straight into a shell
+MED	npm[[:space:]]+publish	publishes a package to the registry
+MED	docker[[:space:]]+system[[:space:]]+prune[[:space:]]+.*-a	removes all unused images/containers
