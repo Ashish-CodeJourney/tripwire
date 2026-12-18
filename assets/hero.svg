@@ -18,8 +18,7 @@
   <text x="44" y="220" fill="#8b949e">command :</text><text x="140" y="220" fill="#c9d1d9">rm -rf /</text>
   <text x="44" y="246" fill="#8b949e">why     :</text><text x="140" y="246" fill="#ffa657">recursive delete of a broad path</text>
   <text x="44" y="286" fill="#c9d1d9">This is irreversible. tripwire stopped it before your agent ran it.</text>
-  <text x="44" y="312" fill="#8b949e">If you truly mean it, re-run with a trailing:</text>
-  <text x="372" y="312" fill="#58a6ff">  # tripwire:ok</text>
+  <text x="44" y="312" fill="#8b949e">If you truly mean it, re-run with a trailing: <tspan fill="#58a6ff"># tripwire:ok</tspan></text>
   <line x1="44" y1="328" x2="716" y2="328" stroke="#30363d"/>
   <text x="44" y="348" fill="#f85149" font-weight="bold">🧨 BLOCKED</text>
 
