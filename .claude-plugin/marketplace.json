@@ -1,0 +1,12 @@
+{
+  "name": "tripwire",
+  "description": "tripwire — a kill switch for your coding agent.",
+  "owner": { "name": "Ashish-CodeJourney" },
+  "plugins": [
+    {
+      "name": "tripwire",
+      "source": "./plugins/tripwire",
+      "description": "Blocks destructive shell commands before your agent runs them."
+    }
+  ]
+}

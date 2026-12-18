@@ -2,7 +2,7 @@
 # demo.sh — fire sample commands at tripwire to show what it blocks vs allows.
 # Great for a launch GIF: run it in a terminal, screen-record.
 set -u
-HOOK="$(dirname "$0")/hooks/tripwire.sh"
+HOOK="$(dirname "$0")/plugins/tripwire/hooks/tripwire.sh"
 
 fire() {
   local label="$1" cmd="$2"

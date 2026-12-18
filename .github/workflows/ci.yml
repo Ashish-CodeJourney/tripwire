@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck the hook
+        run: shellcheck plugins/tripwire/hooks/tripwire.sh || true
+      - name: run test suite
+        run: ./test.sh
+      - name: validate JSON manifests
+        run: |
+          python3 -I -c "import json;json.load(open('.claude-plugin/marketplace.json'))"
+          python3 -I -c "import json;json.load(open('plugins/tripwire/.claude-plugin/plugin.json'))"
+          python3 -I -c "import json;json.load(open('plugins/tripwire/hooks/hooks.json'))"

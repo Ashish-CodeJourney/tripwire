@@ -42,7 +42,7 @@ cmd="$(extract command)"
 # Default danger patterns. Each line: SEVERITY<TAB>REGEX<TAB>WHY
 default_rules() {
   cat <<'RULES'
-CRITICAL	rm[[:space:]]+(-[a-zA-Z]*[rf][a-zA-Z]*[[:space:]]+)+(/|~|\$HOME|\*|\.)	recursive delete of a broad path
+CRITICAL	rm[[:space:]]+(-[a-zA-Z]*[rf][a-zA-Z]*[[:space:]]+)+(/|~|\$HOME|\*|\.[/]?([[:space:]]|$))	recursive delete of a broad path
 CRITICAL	git[[:space:]]+push([[:space:]].*)?[[:space:]]--force([[:space:]]|$)	force push overwrites remote history
 CRITICAL	git[[:space:]]+push([[:space:]].*)?[[:space:]]-f([[:space:]]|$)	force push overwrites remote history
 CRITICAL	git[[:space:]]+reset[[:space:]]+--hard	discards all uncommitted work

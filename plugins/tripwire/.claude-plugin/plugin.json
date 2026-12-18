@@ -1,0 +1,10 @@
+{
+  "name": "tripwire",
+  "version": "0.1.0",
+  "description": "A kill switch for your coding agent. Blocks destructive shell commands (rm -rf, git push --force, DROP TABLE, curl|bash) before they run.",
+  "keywords": ["safety", "hooks", "guardrails", "agents", "bash", "pretooluse"],
+  "license": "MIT",
+  "author": { "name": "Ashish-CodeJourney" },
+  "homepage": "https://github.com/Ashish-CodeJourney/tripwire",
+  "repository": "https://github.com/Ashish-CodeJourney/tripwire"
+}

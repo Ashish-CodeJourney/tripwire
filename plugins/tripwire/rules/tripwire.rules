@@ -4,7 +4,7 @@
 # Lines starting with # and blank lines are ignored.
 # Copy the defaults below and edit to taste. Delete this file to use built-ins only.
 
-CRITICAL	rm[[:space:]]+(-[a-zA-Z]*[rf][a-zA-Z]*[[:space:]]+)+(/|~|\$HOME|\*|\.)	recursive delete of a broad path
+CRITICAL	rm[[:space:]]+(-[a-zA-Z]*[rf][a-zA-Z]*[[:space:]]+)+(/|~|\$HOME|\*|\.[/]?([[:space:]]|$))	recursive delete of a broad path
 CRITICAL	git[[:space:]]+push([[:space:]].*)?[[:space:]]--force([[:space:]]|$)	force push overwrites remote history
 CRITICAL	git[[:space:]]+push([[:space:]].*)?[[:space:]]-f([[:space:]]|$)	force push overwrites remote history
 CRITICAL	git[[:space:]]+reset[[:space:]]+--hard	discards all uncommitted work
