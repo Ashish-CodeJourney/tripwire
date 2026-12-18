@@ -1,6 +1,6 @@
 # 🧨 tripwire
 
-<p align="center"><img src="assets/hero.svg" alt="tripwire blocking rm -rf /" width="680"></p>
+<p align="center"><img src="assets/hero.svg?v=3" alt="tripwire blocking rm -rf /" width="680"></p>
 
 [![ci](https://github.com/Ashish-CodeJourney/tripwire/actions/workflows/ci.yml/badge.svg)](https://github.com/Ashish-CodeJourney/tripwire/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-black)
